@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopEasy — 100 Products Demo</title>
+
+  <!-- fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- main css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><i class="fa-solid fa-bag-shopping"></i><span> ShopEasy</span></div>
+
+    <div class="controls">
+      <input id="searchInput" placeholder="Search products..." aria-label="Search products">
+      <select id="categoryFilter" aria-label="Filter by category"></select>
+      <label class="price-label">Max $<span id="priceValue">1000</span></label>
+      <input id="priceRange" type="range" min="5" max="1000" value="1000">
+      <button id="openCart" class="cart-btn" title="Open cart">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="products" id="productsSection">
+      <h1>Products</h1>
+      <div id="productGrid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button id="closeCart" class="btn ghost">Close</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <div>Total: <strong id="cartTotal">$0.00</strong></div>
+        <div class="cart-actions">
+          <button id="clearCart" class="btn ghost">Clear</button>
+          <button id="checkout" class="btn">Checkout</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Demo e-commerce — 100 sample products • Built with HTML/CSS/JS</footer>
+
+  <script src="script.js" defer></script>
+  <script>
+  // Disable right-click
+  document.addEventListener('contextmenu', event => event.preventDefault());
+
+  // Disable F12, Ctrl+Shift+I, Ctrl+U, etc.
+  document.onkeydown = function (e) {
+    if (
+      e.keyCode == 123 || // F12
+      (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || // Ctrl+Shift+I / J
+      (e.ctrlKey && e.keyCode == 85) // Ctrl+U
+    ) {
+      return false;
+    }
+  };
+
+  // Optional: prevent drag & drop of images
+  document.addEventListener('dragstart', e => e.preventDefault());
+</script>
+
+</body>
+</html>
